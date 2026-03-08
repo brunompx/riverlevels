@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'levels',
+    # new app for forecasting river levels
+    'forecasting',
 ]
 
 MIDDLEWARE = [
