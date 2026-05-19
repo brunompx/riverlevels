@@ -12,3 +12,13 @@ class Level(models.Model):
     create_date = models.DateTimeField(auto_now_add = True)
     value_date = models.DateField(null=True, blank=True)
     value = models.DecimalField(max_digits=5, decimal_places=4, null=True, blank=True)
+
+class AlertData(models.Model):
+    series_id = models.IntegerField()
+    date = models.DateField()
+    value = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+    headers = models.JSONField()
+    create_date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('series_id', 'date')
